@@ -3,94 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>FURIOUS DRIVE - 3D Car Game</title>
-<meta name="theme-color" content="#0a0a0a">
+<title>FURIOUS DRIVE</title>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#000;color:#fff;font-family:Arial;overflow:hidden;user-select:none}
-#game{position:fixed;inset:0;background:#87CEEB;overflow:hidden}
-#road{position:absolute;left:50%;top:0;width:78%;height:100%;transform:translateX(-50%);background:#222;overflow:hidden}
-.lane{position:absolute;top:0;bottom:0;width:4px;background:#fff;opacity:.7}
-#player{position:absolute;bottom:90px;left:50%;width:64px;height:110px;transform:translateX(-50%);z-index:20;transition:left .08s}
-.car-body{width:100%;height:100%;border-radius:14px 14px 8px 8px;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.5);background:var(--c,#fff)}
-.car-win{position:absolute;left:8px;right:8px;top:22px;height:28px;background:#aee8ff;border-radius:6px;border:2px solid #111}
-.car-win2{position:absolute;left:8px;right:8px;top:58px;height:18px;background:#333;border-radius:4px}
-.car-light{position:absolute;bottom:4px;width:14px;height:8px;background:#ffeb3b;border-radius:3px}
-.wheel{position:absolute;width:10px;height:22px;background:#111;border-radius:4px}
-.traffic{position:absolute;width:62px;height:105px;z-index:15}
-.coin{position:absolute;width:28px;height:28px;background:gold;border-radius:50%;border:3px solid #b8860b;z-index:14;display:flex;align-items:center;justify-content:center;font-weight:900;color:#7a5c00;font-size:16px}
-.build{position:absolute;width:52px;background:#333;border:2px solid #555;z-index:5;display:flex;align-items:center;justify-content:center;font-size:22px}
-.tree{position:absolute;width:30px;height:30px;background:#1a7a1a;border-radius:50%;z-index:5;border:3px solid #0d4d0d}
-#top{position:absolute;top:0;left:0;right:0;padding:8px;display:flex;justify-content:space-between;z-index:50}
-.pill{background:rgba(0,0,0,.75);padding:7px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.btn{border:none;padding:10px 14px;border-radius:20px;font-weight:900;cursor:pointer}
-#controls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:50}
-.cbtn{width:72px;height:72px;border-radius:50%;background:#fff;font-size:30px;border:4px solid #ff9800}
-#overlay{position:absolute;inset:0;background:rgba(0,0,0,.88);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;overflow-y:auto}
-.card{background:#1a1a1a;width:100%;max-width:420px;border-radius:18px;padding:18px;margin:8px 0}
-input{width:100%;padding:13px;border-radius:12px;border:2px solid #333;background:#222;color:#fff;font-size:16px;margin:8px 0}
-.carRow{display:flex;justify-content:space-between;align-items:center;background:#222;padding:10px;border-radius:12px;margin:6px 0}
-.roadRow{display:flex;justify-content:space-between;align-items:center;background:#222;padding:10px;border-radius:12px;margin:6px 0}
+body{background:#000;color:#fff;font-family:Arial,Helvetica;overflow:hidden}
+/* AUTO LANDSCAPE - Game rotates itself */
+#wrap{position:fixed;inset:0;background:#000;overflow:hidden}
+#game{position:absolute;left:50%;top:50%;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;background:#0a0f1e;overflow:hidden}
+@media (orientation:landscape){ #game{width:100vw;height:100vh;transform:translate(-50%,-50%) rotate(0deg)} }
+/* Horizon / Skyline */
+#sky{position:absolute;top:0;left:0;right:0;height:28%;background:linear-gradient(#0a0f1e,#1a2a4a);z-index:1}
+#skyline{position:absolute;bottom:0;left:0;right:0;height:55px;display:flex;align-items:flex-end;justify-content:space-around;opacity:.9}
+.tower{width:36px;background:#111827;border:1px solid #222}
+#roadWrap{position:absolute;left:50%;top:24%;bottom:0;width:72%;transform:translateX(-50%) perspective(600px);z-index:2;overflow:hidden}
+#road{position:absolute;inset:0;background:#1a1a1a;transform:rotateX(28deg) scale(1.4);transform-origin:top;overflow:hidden;border-left:4px solid #facc15;border-right:4px solid #facc15}
+.dash{position:absolute;top:-40px;width:6px;height:40px;background:#fff;opacity:.8}
+#player{position:absolute;bottom:28px;left:50%;width:92px;height:140px;transform:translateX(-50%);z-index:30;transition:left .09s}
+.car{width:100%;height:100%;border-radius:18px 18px 10px 10px;position:relative;box-shadow:0 10px 25px rgba(0,0,0,.7);background:var(--c,#e5e7eb)}
+.rearWin{position:absolute;left:10px;right:10px;top:16px;height:34px;background:#0f172a;border-radius:8px;border:2px solid #111}
+.roof{position:absolute;left:10px;right:10px;top:56px;height:28px;background:var(--c,#e5e7eb);border:1px solid rgba(0,0,0,.3)}
+.spoiler{position:absolute;left:-4px;right:-4px;top:8px;height:8px;background:#111;border-radius:4px}
+.tail{position:absolute;bottom:6px;width:22px;height:9px;background:#ef4444;border-radius:3px;box-shadow:0 0 8px #ef4444}
+.exhaust{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:10px;height:6px;background:#333;border-radius:2px}
+.wheel{position:absolute;width:11px;height:26px;background:#000;border-radius:4px}
+.traffic{position:absolute;width:84px;height:130px;z-index:20}
+.coin{position:absolute;width:26px;height:26px;background:#facc15;border-radius:50%;border:3px solid #a16207;z-index:15;display:flex;align-items:center;justify-content:center;font-weight:900;color:#422006;font-size:13px}
+.buildSide{position:absolute;top:24%;bottom:0;width:14%;z-index:3}
+.buildSide div{margin:10px 6px;background:#111827;border:1px solid #1f2937;color:#facc15;font-size:10px;padding:8px;text-align:center}
+#top{position:absolute;top:0;left:0;right:0;padding:8px;display:flex;justify-content:space-between;z-index:60}
+.pill{background:rgba(0,0,0,.75);padding:8px 10px;border-radius:10px;font-size:11px;font-weight:700;line-height:1.5;border:1px solid #333}
+.btn{border:none;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px}
+#controls{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;z-index:60}
+.cbtn{width:68px;height:68px;border-radius:50%;background:#111827;color:#fff;font-size:24px;border:2px solid #facc15}
+#overlay{position:absolute;inset:0;background:rgba(0,0,0,.92);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;overflow-y:auto}
+.card{background:#111827;width:100%;max-width:430px;border-radius:16px;padding:18px;margin:8px 0;border:1px solid #27272a}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:15px;margin:8px 0}
+.carRow,.roadRow{display:flex;justify-content:space-between;align-items:center;background:#000;padding:10px;border-radius:10px;margin:6px 0;border:1px solid #222}
 .hidden{display:none!important}
-@media (orientation: landscape){
-#road{width:88%!important}
-#player{bottom:70px!important}
-#controls{bottom:10px!important}
-.cbtn{width:90px!important;height:90px!important;font-size:36px!important}
-}
 </style>
 </head>
 <body>
-<div id="game">
-<div id="road">
-<div class="lane" style="left:33%"></div><div class="lane" style="left:66%"></div>
-<div id="player"><div class="car-body" id="carBody"><div class="car-win"></div><div class="car-win2"></div><div class="car-light" style="left:5px"></div><div class="car-light" style="right:5px"></div><div class="wheel" style="left:-6px;top:15px"></div><div class="wheel" style="right:-6px;top:15px"></div><div class="wheel" style="left:-6px;bottom:15px"></div><div class="wheel" style="right:-6px;bottom:15px"></div></div></div>
-</div>
-<div id="top"><div class="pill" id="hud">👤 Player<br>🪙 0 | 💰 0<br>🏁 SCORE 0</div><button class="btn" style="background:#ffeb3b" onclick="openGarage()">🚗 GARAGE</button></div>
-<div id="controls"><button class="cbtn" ontouchstart="move(-1)" onclick="move(-1)">◀️</button><button class="btn" style="background:#4caf50;color:#fff" onclick="toggleSound()">🔊 SOUND: ON</button><button class="btn" style="background:#2196f3;color:#fff" onclick="horn()">📯 HORN</button><button class="cbtn" ontouchstart="move(1)" onclick="move(1)">▶️</button></div>
+<div id="wrap"><div id="game">
+<div id="sky"><div id="skyline"></div></div>
+<div class="buildSide" style="left:0"><div>LAGOS<br>TOWER</div><div>SHOPRITE</div><div>GTBANK</div><div>HOTEL</div></div>
+<div class="buildSide" style="right:0"><div>APARTMENT</div><div>MARKET</div><div>OFFICE</div><div>FUEL<br>STATION</div></div>
+<div id="roadWrap"><div id="road"><div id="player"><div class="car" id="carBody"><div class="spoiler"></div><div class="rearWin"></div><div class="roof"></div><div class="tail" style="left:6px"></div><div class="tail" style="right:6px"></div><div class="exhaust"></div><div class="wheel" style="left:-6px;top:20px"></div><div class="wheel" style="right:-6px;top:20px"></div><div class="wheel" style="left:-6px;bottom:20px"></div><div class="wheel" style="right:-6px;bottom:20px"></div></div></div></div></div>
+<div id="top"><div class="pill" id="hud">Da4tune8<br>COINS 0 | CASH 0<br>SCORE 0</div><button class="btn" style="background:#facc15;color:#000" onclick="openGarage()">GARAGE</button></div>
+<div id="controls"><button class="cbtn" ontouchstart="move(-1)" onclick="move(-1)">◀</button><button class="btn" style="background:#111827;color:#fff;border:1px solid #333" onclick="toggleSound()">SOUND ON</button><button class="btn" style="background:#111827;color:#fff;border:1px solid #333" onclick="horn()">HORN</button><button class="cbtn" ontouchstart="move(1)" onclick="move(1)">▶</button></div>
 <div id="overlay">
-<div id="loginBox" class="card"><h1>🏁 FURIOUS DRIVE</h1><p>Real Lagos Traffic Racing - Play Vertical or Sideways</p><input id="uname" placeholder="Enter Username e.g Da4tune8"><button class="btn" style="background:#ff9800;width:100%" onclick="startGame()">START PLAYING ▶️</button><p style="font-size:12px;margin-top:8px">Free Car: Lexus IS 350 • Unlock Roads With Game Coins 🪙 • Tip: Turn phone sideways for wider road</p></div>
-<div id="garageBox" class="card hidden"><h2>🚗 GARAGE - FURIOUS DRIVE</h2><div id="garageList"></div><h3>🛣️ ROADS - Unlock With Game Coins 🪙</h3><div id="roadList"></div><h3>🪙 BUY COINS</h3><button class="btn" style="background:#ff9800" onclick="buy(500,100)">100 Coins - ₦500</button> <button class="btn" style="background:#ff9800" onclick="buy(2000,550)">550 Coins - ₦2,000</button> <button class="btn" style="background:#ff9800" onclick="buy(3500,1200)">1200 Coins - ₦3,500</button><h3 style="margin-top:10px">🎟️ REDEEM CODE</h3><input id="codeIn" placeholder="FURIOUS-100-XXXX"><button class="btn" style="background:#4caf50;color:#fff;width:100%" onclick="redeem()">REDEEM</button><p id="redeemMsg"></p><h3>💰 WITHDRAW - Cash Coins Only</h3><p>100,000 Cash Coins = ₦35,000 - Fee ₦3,500 = <b>₦31,500</b></p><button class="btn" style="background:#00c853;color:#fff;width:100%" onclick="withdraw()">WITHDRAW NOW</button><br><br><button class="btn" style="background:#fff;width:100%" onclick="closeGarage()">BACK TO GAME ▶️</button></div>
-<div id="overBox" class="card hidden"><h2>💥 CRASH!</h2><p id="overText"></p><button class="btn" style="background:#ff9800;width:100%" onclick="restart()">PLAY AGAIN 🔄</button><button class="btn" style="background:#fff;width:100%;margin-top:8px" onclick="openGarage()">GARAGE 🚗</button></div>
+<div id="loginBox" class="card"><h1 style="letter-spacing:3px">FURIOUS DRIVE</h1><p style="color:#9ca3af;margin:8px 0">MATURE HIGHWAY RACING • LAGOS</p><input id="uname" placeholder="Username"><button class="btn" style="background:#facc15;color:#000;width:100%" onclick="startGame()">START ENGINE</button><p style="font-size:12px;color:#9ca3af;margin-top:8px">Free Car: Lexus IS 350 • Roads unlock with Game Coins</p></div>
+<div id="garageBox" class="card hidden"><h2>GARAGE</h2><div id="garageList"></div><h3 style="margin-top:10px">HIGHWAYS - Game Coins</h3><div id="roadList"></div><h3 style="margin-top:10px">BUY COINS</h3><button class="btn" style="background:#facc15;color:#000" onclick="buy(500,100)">100 - ₦500</button> <button class="btn" style="background:#facc15;color:#000" onclick="buy(2000,550)">550 - ₦2,000</button> <button class="btn" style="background:#facc15;color:#000" onclick="buy(3500,1200)">1200 - ₦3,500</button><h3 style="margin-top:10px">REDEEM CODE</h3><input id="codeIn" placeholder="FURIOUS-100-XXXX"><button class="btn" style="background:#16a34a;color:#fff;width:100%" onclick="redeem()">REDEEM</button><p id="redeemMsg"></p><h3>WITHDRAW</h3><p style="font-size:13px">100,000 Cash Coins = ₦35,000 - ₦3,500 Fee = <b>₦31,500</b></p><button class="btn" style="background:#16a34a;color:#fff;width:100%" onclick="withdraw()">WITHDRAW</button><br><br><button class="btn" style="background:#fff;color:#000;width:100%" onclick="closeGarage()">BACK TO DRIVE</button></div>
+<div id="overBox" class="card hidden"><h2>CRASH</h2><p id="overText"></p><button class="btn" style="background:#facc15;color:#000;width:100%" onclick="restart()">DRIVE AGAIN</button><button class="btn" style="background:#fff;color:#000;width:100%;margin-top:8px" onclick="openGarage()">GARAGE</button></div>
 </div>
-</div>
+</div></div>
 <script>
-let user=localStorage.getItem('fd_user')||'', coins=parseInt(localStorage.getItem('fd_coins')||'0'), cash=parseInt(localStorage.getItem('fd_cash')||'0'), score=0, speed=5, playing=false, lane=1, soundOn=true, currentRoad=localStorage.getItem('fd_road')||'ikeja', unlocked=JSON.parse(localStorage.getItem('fd_roads')||'["ikeja"]'), owned=JSON.parse(localStorage.getItem('fd_cars')||'["Lexus IS 350"]'), selectedCar=localStorage.getItem('fd_car')||'Lexus IS 350';
-let cars=[{n:'Lexus IS 350',p:0,c:'#ffffff'},{n:'Benz C300',p:800,c:'#111111'},{n:'Camaro SS',p:1500,c:'#ff5722'},{n:'Lamborghini Huracan',p:5000,c:'#ffeb3b'},{n:'McLaren 720S',p:10000,c:'#00e5ff'}];
-let roads=[{id:'ikeja',n:'Ikeja Street',p:0,bg:'#87CEEB',emoji:'🏙️'},{id:'lekki',n:'Lekki Express',p:500,bg:'#ffcc80',emoji:'🌴'},{id:'ibadan',n:'Ibadan Highway',p:1500,bg:'#a5d6a7',emoji:'🌄'},{id:'abuja',n:'Abuja City Night',p:3000,bg:'#1a237e',emoji:'🌃'}];
+let user=localStorage.getItem('fd_user')||'', coins=parseInt(localStorage.getItem('fd_coins')||'0'), cash=parseInt(localStorage.getItem('fd_cash')||'0'), score=0, speed=6, playing=false, lane=1, soundOn=true, currentRoad=localStorage.getItem('fd_road')||'ikeja', unlocked=JSON.parse(localStorage.getItem('fd_roads')||'["ikeja"]'), owned=JSON.parse(localStorage.getItem('fd_cars')||'["Lexus IS 350"]'), selectedCar=localStorage.getItem('fd_car')||'Lexus IS 350';
+let cars=[{n:'Lexus IS 350',p:0,c:'#e5e7eb'},{n:'Benz C300',p:800,c:'#111111'},{n:'Camaro SS',p:1500,c:'#c2410c'},{n:'Lamborghini Huracan',p:5000,c:'#eab308'},{n:'McLaren 720S',p:10000,c:'#0891b2'}];
+let roads=[{id:'ikeja',n:'Ikeja Street',p:0,bg:'#0a0f1e'},{id:'lekki',n:'Lekki Express',p:500,bg:'#1a1a0f'},{id:'ibadan',n:'Ibadan Highway',p:1500,bg:'#0f1a0f'},{id:'abuja',n:'Abuja City Night',p:3000,bg:'#050514'}];
 let codes={}; ['FURIOUS-100-4801','FURIOUS-100-4802','FURIOUS-100-4815','FURIOUS-100-4829','FURIOUS-100-4833','FURIOUS-100-4847','FURIOUS-100-4852','FURIOUS-100-4860','FURIOUS-100-4875','FURIOUS-100-4891'].forEach(c=>codes[c]=100);
 ['FURIOUS-550-1901','FURIOUS-550-1912','FURIOUS-550-1925','FURIOUS-550-1934','FURIOUS-550-1948','FURIOUS-550-1950','FURIOUS-550-1963','FURIOUS-550-1977','FURIOUS-550-1982','FURIOUS-550-1995'].forEach(c=>codes[c]=550);
 ['FURIOUS-1200-5501','FURIOUS-1200-5512','FURIOUS-1200-5523','FURIOUS-1200-5534','FURIOUS-1200-5545','FURIOUS-1200-5556','FURIOUS-1200-5567','FURIOUS-1200-5578','FURIOUS-1200-5589','FURIOUS-1200-5590'].forEach(c=>codes[c]=1200);
 let used=JSON.parse(localStorage.getItem('fd_used')||'[]');
 let audioCtx=null;
-function beep(f,d,t='square'){if(!soundOn)return; try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=0.15;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d);o.stop(audioCtx.currentTime+d);}catch(e){} }
-function engine(){if(!playing||!soundOn)return; beep(80+Math.random()*40,0.15,'sawtooth'); setTimeout(engine,180);}
-function horn(){beep(400,0.4); setTimeout(()=>beep(500,0.4),100);}
-function toggleSound(){soundOn=!soundOn; event.target.textContent=soundOn?'🔊 SOUND: ON':'🔇 SOUND: OFF'; if(soundOn) engine();}
+function beep(f,d,t='square'){if(!soundOn)return; try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=0.12;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+d);o.stop(audioCtx.currentTime+d);}catch(e){} }
+function engine(){if(!playing||!soundOn)return; beep(70+Math.random()*30,0.18,'sawtooth'); setTimeout(engine,200);}
+function horn(){beep(350,0.35); setTimeout(()=>beep(420,0.35),90);}
+function toggleSound(){soundOn=!soundOn; event.target.textContent=soundOn?'SOUND ON':'SOUND OFF'; if(soundOn) engine();}
 function save(){localStorage.setItem('fd_coins',coins);localStorage.setItem('fd_cash',cash);localStorage.setItem('fd_roads',JSON.stringify(unlocked));localStorage.setItem('fd_cars',JSON.stringify(owned));localStorage.setItem('fd_car',selectedCar);localStorage.setItem('fd_road',currentRoad);localStorage.setItem('fd_used',JSON.stringify(used)); updateHUD();}
-function updateHUD(){document.getElementById('hud').innerHTML=`👤 ${user||'Player'}<br>🪙 ${coins} | 💰 ${cash}<br>🏁 SCORE ${score} | ${selectedCar}<br>🛣️ ${roads.find(r=>r.id==currentRoad).n}`; document.getElementById('game').style.background=roads.find(r=>r.id==currentRoad).bg; let col=cars.find(c=>c.n==selectedCar).c; document.getElementById('carBody').style.setProperty('--c',col);}
+function updateHUD(){document.getElementById('hud').innerHTML=`${user||'Player'}<br>COINS ${coins} | CASH ${cash}<br>SCORE ${score} | ${selectedCar}<br>${roads.find(r=>r.id==currentRoad).n}`; document.getElementById('game').style.background=roads.find(r=>r.id==currentRoad).bg; document.getElementById('carBody').style.setProperty('--c',cars.find(c=>c.n==selectedCar).c);}
 function startGame(){let v=document.getElementById('uname').value.trim(); if(v){user=v; localStorage.setItem('fd_user',v);} if(!user){alert('Enter username');return;} document.getElementById('overlay').style.display='none'; playing=true; save(); engine(); gameLoop();}
-function move(d){lane=Math.max(0,Math.min(2,lane+d)); let p=document.getElementById('player'); p.style.left=(25+lane*25)+'%'; beep(200,0.05);}
-document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')move(-1); if(e.key=='ArrowRight')move(1); if(e.key==' ')horn();});
-let traffic=[],coinsArr=[],scenery=[];
-function spawn(){ if(!playing)return; let r=Math.random(); let road=document.getElementById('road'); if(r<0.35){let t=document.createElement('div'); t.className='traffic'; t.style.left=(12+Math.floor(Math.random()*3)*25)+'%'; t.style.top='-120px'; let cols=['#e91e63','#2196f3','#ff9800','#4caf50','#9c27b0']; let cc=cols[Math.floor(Math.random()*cols.length)]; t.innerHTML=`<div style="width:100%;height:100%;background:${cc};border-radius:12px;position:relative"><div style="position:absolute;left:6px;right:6px;top:20px;height:22px;background:#b3e5fc;border-radius:5px"></div><div style="position:absolute;left:6px;right:6px;top:50px;height:14px;background:#333"></div><div style="position:absolute;bottom:3px;left:4px;width:12px;height:7px;background:#ffeb3b"></div><div style="position:absolute;bottom:3px;right:4px;width:12px;height:7px;background:#ffeb3b"></div></div>`; road.appendChild(t); traffic.push(t);} else if(r<0.6){let c=document.createElement('div'); c.className='coin'; c.style.left=(15+Math.floor(Math.random()*3)*25)+'%'; c.style.top='-30px'; c.textContent='🪙'; road.appendChild(c); coinsArr.push(c);} else {let s=document.createElement('div'); let isLeft=Math.random()<0.5; s.className=Math.random()<0.5?'build':'tree'; s.style.left=isLeft?(Math.random()*8)+'%':(88+Math.random()*8)+'%'; s.style.top='-80px'; if(s.className=='build'){s.style.height=(60+Math.random()*80)+'px'; s.textContent=['🏪','🏠','🏢','🏬','🏫'][Math.floor(Math.random()*5)];} else s.textContent='🌳'; road.appendChild(s); scenery.push(s);} }
-setInterval(spawn,900);
-function gameLoop(){ if(!playing)return; score+=1; if(score%500==0){coins+=10; cash+=1; beep(800,0.2);} speed=5+Math.floor(score/2000);
+function move(d){lane=Math.max(0,Math.min(2,lane+d)); document.getElementById('player').style.left=(22+lane*28)+'%'; beep(180,0.05);}
+document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')move(-1); if(e.key=='ArrowRight')move(1);});
+let traffic=[],coinsArr=[],dashes=[];
+let sky=document.getElementById('skyline'); for(let i=0;i<12;i++){let t=document.createElement('div'); t.className='tower'; t.style.height=(20+Math.random()*35)+'px'; sky.appendChild(t);}
+function spawn(){ if(!playing)return; let road=document.getElementById('road'); let r=Math.random();
+if(r<0.4){let t=document.createElement('div'); t.className='traffic'; t.style.left=(10+Math.floor(Math.random()*3)*28)+'%'; t.style.top='-140px'; let cols=['#7f1d1d','#1e3a8a','#78350f','#14532d','#4c1d95']; let cc=cols[Math.floor(Math.random()*cols.length)]; t.innerHTML=`<div class="car" style="--c:${cc}"><div class="spoiler"></div><div class="rearWin"></div><div class="roof" style="background:${cc}"></div><div class="tail" style="left:6px"></div><div class="tail" style="right:6px"></div><div class="exhaust"></div></div>`; road.appendChild(t); traffic.push(t);}
+else if(r<0.62){let c=document.createElement('div'); c.className='coin'; c.style.left=(14+Math.floor(Math.random()*3)*28)+'%'; c.style.top='-30px'; c.textContent='N'; road.appendChild(c); coinsArr.push(c);}
+else {let d=document.createElement('div'); d.className='dash'; d.style.left='33%'; road.appendChild(d); dashes.push(d); let d2=document.createElement('div'); d2.className='dash'; d2.style.left='66%'; road.appendChild(d2); dashes.push(d2);}
+}
+setInterval(spawn,800);
+function gameLoop(){ if(!playing)return; score+=1; if(score%500==0){coins+=10; cash+=1; beep(750,0.15);} speed=6+Math.floor(score/2000);
 let pr=document.getElementById('player').getBoundingClientRect();
-traffic.forEach((t,i)=>{let y=parseInt(t.style.top)+speed+3; t.style.top=y+'px'; let tr=t.getBoundingClientRect(); if(Math.abs(tr.left-pr.left)<45 && Math.abs(tr.top-pr.top)<80){crash();} if(y>window.innerHeight){t.remove(); traffic.splice(i,1);}});
-coinsArr.forEach((c,i)=>{let y=parseInt(c.style.top)+speed+3; c.style.top=y+'px'; let cr=c.getBoundingClientRect(); if(Math.abs(cr.left+14-(pr.left+32))<40 && Math.abs(cr.top-pr.top)<80){coins+=10; cash+=1; beep(1200,0.15); c.remove(); coinsArr.splice(i,1); save();} if(y>window.innerHeight){c.remove(); coinsArr.splice(i,1);}});
-scenery.forEach((s,i)=>{let y=parseInt(s.style.top)+speed+3; s.style.top=y+'px'; if(y>window.innerHeight){s.remove(); scenery.splice(i,1);}});
+traffic.forEach((t,i)=>{let y=parseInt(t.style.top)+speed-2; t.style.top=y+'px'; let tr=t.getBoundingClientRect(); if(Math.abs(tr.left-pr.left)<50 && Math.abs(tr.top-pr.top)<85){crash();} if(y>window.innerHeight){t.remove(); traffic.splice(i,1);}});
+coinsArr.forEach((c,i)=>{let y=parseInt(c.style.top)+speed+2; c.style.top=y+'px'; let cr=c.getBoundingClientRect(); if(Math.abs(cr.left+13-(pr.left+46))<42 && Math.abs(cr.top-pr.top)<85){coins+=10; cash+=1; beep(1100,0.12); c.remove(); coinsArr.splice(i,1); save();} if(y>window.innerHeight){c.remove(); coinsArr.splice(i,1);}});
+dashes.forEach((d,i)=>{let y=parseInt(d.style.top||-40)+speed+4; d.style.top=y+'px'; if(y>window.innerHeight){d.remove(); dashes.splice(i,1);}});
 updateHUD(); requestAnimationFrame(gameLoop);}
-function crash(){playing=false; beep(100,0.5,'sawtooth'); document.getElementById('overlay').style.display='flex'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('garageBox').classList.add('hidden'); document.getElementById('overBox').classList.remove('hidden'); document.getElementById('overText').innerHTML=`Score: ${score}<br>Coins: ${coins} | Cash: ${cash}<br>Road: ${roads.find(r=>r.id==currentRoad).n}`; save();}
-function restart(){traffic.forEach(t=>t.remove()); coinsArr.forEach(c=>c.remove()); scenery.forEach(s=>s.remove()); traffic=[]; coinsArr=[]; scenery=[]; score=0; lane=1; document.getElementById('player').style.left='50%'; document.getElementById('overlay').style.display='none'; document.getElementById('overBox').classList.add('hidden'); playing=true; engine(); gameLoop();}
-function openGarage(){document.getElementById('overlay').style.display='flex'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('overBox').classList.add('hidden'); document.getElementById('garageBox').classList.remove('hidden'); let gl=document.getElementById('garageList'); gl.innerHTML=cars.map(c=>`<div class="carRow"><span><b>${c.n}</b><br><small style="color:${c.c}">■ ${c.c}</small> ${owned.includes(c.n)?'✅ Owned':'🪙 '+c.p+' Coins'}</span><button class="btn" style="background:${owned.includes(c.n)?(selectedCar==c.n?'#4caf50':'#fff'):'#ff9800'}" onclick="selectCar('${c.n}')">${owned.includes(c.n)?(selectedCar==c.n?'SELECTED':'SELECT'):'BUY'}</button></div>`).join(''); let rl=document.getElementById('roadList'); rl.innerHTML=roads.map(r=>`<div class="roadRow"><span>${r.emoji} <b>${r.n}</b><br>${unlocked.includes(r.id)?'✅ Unlocked':'🪙 '+r.p+' Coins'}</span><button class="btn" style="background:${unlocked.includes(r.id)?(currentRoad==r.id?'#4caf50':'#fff'):'#ff9800'}" onclick="selectRoad('${r.id}')">${unlocked.includes(r.id)?(currentRoad==r.id?'ACTIVE':'PLAY'):'UNLOCK'}</button></div>`).join('');}
-function selectCar(n){let c=cars.find(x=>x.n==n); if(owned.includes(n)){selectedCar=n; beep(600,0.1);} else if(coins>=c.p){coins-=c.p; owned.push(n); selectedCar=n; alert('You bought '+n);} else {alert('Not enough coins! Need '+c.p+' you have '+coins); return;} save(); openGarage();}
-function selectRoad(id){let r=roads.find(x=>x.id==id); if(unlocked.includes(id)){currentRoad=id; beep(600,0.1);} else if(coins>=r.p){coins-=r.p; unlocked.push(id); currentRoad=id; alert('Unlocked '+r.n+'!');} else {alert('Need '+r.p+' coins, you have '+coins); return;} save(); openGarage();}
+function crash(){playing=false; beep(90,0.5,'sawtooth'); document.getElementById('overlay').style.display='flex'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('garageBox').classList.add('hidden'); document.getElementById('overBox').classList.remove('hidden'); document.getElementById('overText').innerHTML=`Score: ${score}<br>Coins: ${coins} | Cash: ${cash}<br>Road: ${roads.find(r=>r.id==currentRoad).n}`; save();}
+function restart(){traffic.forEach(t=>t.remove()); coinsArr.forEach(c=>c.remove()); dashes.forEach(d=>d.remove()); traffic=[]; coinsArr=[]; dashes=[]; score=0; lane=1; document.getElementById('player').style.left='50%'; document.getElementById('overlay').style.display='none'; document.getElementById('overBox').classList.add('hidden'); playing=true; engine(); gameLoop();}
+function openGarage(){document.getElementById('overlay').style.display='flex'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('overBox').classList.add('hidden'); document.getElementById('garageBox').classList.remove('hidden'); let gl=document.getElementById('garageList'); gl.innerHTML=cars.map(c=>`<div class="carRow"><span><b>${c.n}</b><br>${owned.includes(c.n)?'Owned':'🪙 '+c.p+' Coins'}</span><button class="btn" style="background:${owned.includes(c.n)?(selectedCar==c.n?'#16a34a':'#fff'):'#facc15'}" onclick="selectCar('${c.n}')">${owned.includes(c.n)?(selectedCar==c.n?'SELECTED':'SELECT'):'BUY'}</button></div>`).join(''); let rl=document.getElementById('roadList'); rl.innerHTML=roads.map(r=>`<div class="roadRow"><span><b>${r.n}</b><br>${unlocked.includes(r.id)?'Unlocked':'🪙 '+r.p+' Coins'}</span><button class="btn" style="background:${unlocked.includes(r.id)?(currentRoad==r.id?'#16a34a':'#fff'):'#facc15'}" onclick="selectRoad('${r.id}')">${unlocked.includes(r.id)?(currentRoad==r.id?'ACTIVE':'PLAY'):'UNLOCK'}</button></div>`).join('');}
+function selectCar(n){let c=cars.find(x=>x.n==n); if(owned.includes(n)){selectedCar=n;} else if(coins>=c.p){coins-=c.p; owned.push(n); selectedCar=n; alert('You bought '+n);} else {alert('Need '+c.p+' coins, you have '+coins); return;} save(); openGarage();}
+function selectRoad(id){let r=roads.find(x=>x.id==id); if(unlocked.includes(id)){currentRoad=id;} else if(coins>=r.p){coins-=r.p; unlocked.push(id); currentRoad=id; alert('Unlocked '+r.n);} else {alert('Need '+r.p+' coins, you have '+coins); return;} save(); openGarage();}
 function closeGarage(){document.getElementById('overlay').style.display='none'; if(!playing && user){playing=true; engine(); gameLoop();}}
-function redeem(){let v=document.getElementById('codeIn').value.trim().toUpperCase(); if(used.includes(v)){document.getElementById('redeemMsg').textContent='❌ Already used!'; return;} if(codes[v]){coins+=codes[v]; used.push(v); save(); document.getElementById('redeemMsg').textContent='✅ +'+codes[v]+' Coins! New balance: '+coins; beep(1000,0.3);} else document.getElementById('redeemMsg').textContent='❌ Invalid code';}
-function buy(naira,coin){if(typeof PaystackPop=='undefined'){alert('Paystack loading... try again');return;} let h=PaystackPop.setup({key:'pk_test_xxxxxxxx',email:(user||'player')+'@furiousdrive.ng',amount:naira*100,currency:'NGN',callback:function(){coins+=coin; save(); alert('✅ +'+coin+' Coins!');},onClose:function(){}}); h.openIframe();}
-function withdraw(){if(cash<100000){alert('Need 100,000 Cash Coins. You have '+cash); return;} let naira=35000-3500; alert('Withdraw Request: ₦31,500 ( ₦35,000 - ₦3,500 fee )\nOur team will contact @'+user+' in 24hrs');}
+function redeem(){let v=document.getElementById('codeIn').value.trim().toUpperCase(); if(used.includes(v)){document.getElementById('redeemMsg').textContent='Already used'; return;} if(codes[v]){coins+=codes[v]; used.push(v); save(); document.getElementById('redeemMsg').textContent='+'+codes[v]+' Coins. Balance: '+coins; beep(900,0.25);} else document.getElementById('redeemMsg').textContent='Invalid code';}
+function buy(naira,coin){if(typeof PaystackPop=='undefined'){alert('Paystack loading');return;} let h=PaystackPop.setup({key:'pk_test_xxxxxxxx',email:(user||'player')+'@furiousdrive.ng',amount:naira*100,currency:'NGN',callback:function(){coins+=coin; save(); alert('+'+coin+' Coins');},onClose:function(){}}); h.openIframe();}
+function withdraw(){if(cash<100000){alert('Need 100,000 Cash Coins. You have '+cash); return;} alert('Withdraw Request: ₦31,500 ( ₦35,000 - ₦3,500 fee )\nWe will contact @'+user+' in 24hrs');}
 if(user){document.getElementById('uname').value=user;}
 updateHUD();
 </script>
