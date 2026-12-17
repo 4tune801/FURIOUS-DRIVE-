@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="screen-orientation" content="landscape">
 <title>FURIOUS DRIVE - 3D Car Game</title>
 <meta name="theme-color" content="#0a0a0a">
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:#000;color:#fff;font-family:Arial;overflow:hidden;user-select:none}
+#rotateMsg{position:fixed;inset:0;background:#000;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#rotateMsg h1{font-size:50px}
+@media (orientation: portrait) and (max-width:800px){
+#rotateMsg{display:flex!important}
+#game{filter:blur(3px)}
+}
+@media (orientation: landscape){
+#road{width:88%!important}
+#player{bottom:70px!important}
+#controls{bottom:10px!important}
+.cbtn{width:90px!important;height:90px!important;font-size:36px!important}
+}
 #game{position:fixed;inset:0;background:#87CEEB;overflow:hidden}
 #road{position:absolute;left:50%;top:0;width:78%;height:100%;transform:translateX(-50%);background:#222;overflow:hidden}
 .lane{position:absolute;top:0;bottom:0;width:4px;background:#fff;opacity:.7}
@@ -36,6 +49,7 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #333;backgroun
 </style>
 </head>
 <body>
+<div id="rotateMsg"><h1>🔄📱</h1><h2>ROTATE YOUR PHONE</h2><p style="margin-top:10px">Turn your phone sideways<br>to play FURIOUS DRIVE<br>like a real racing game 🏁</p><p style="margin-top:15px;font-size:40px">↔️</p></div>
 <div id="game">
 <div id="road">
 <div class="lane" style="left:33%"></div><div class="lane" style="left:66%"></div>
@@ -43,16 +57,12 @@ input{width:100%;padding:13px;border-radius:12px;border:2px solid #333;backgroun
 </div>
 <div id="top"><div class="pill" id="hud">👤 Player<br>🪙 0 | 💰 0<br>🏁 SCORE 0</div><button class="btn" style="background:#ffeb3b" onclick="openGarage()">🚗 GARAGE</button></div>
 <div id="controls"><button class="cbtn" ontouchstart="move(-1)" onclick="move(-1)">◀️</button><button class="btn" style="background:#4caf50;color:#fff" onclick="toggleSound()">🔊 SOUND: ON</button><button class="btn" style="background:#2196f3;color:#fff" onclick="horn()">📯 HORN</button><button class="cbtn" ontouchstart="move(1)" onclick="move(1)">▶️</button></div>
-
 <div id="overlay">
-<div id="loginBox" class="card"><h1>🏁 FURIOUS DRIVE</h1><p>Real Lagos Traffic Racing</p><input id="uname" placeholder="Enter Username e.g Da4tune8"><button class="btn" style="background:#ff9800;width:100%" onclick="startGame()">START PLAYING ▶️</button><p style="font-size:12px;margin-top:8px">Free Car: Lexus IS 350 • Unlock Roads With Coins</p></div>
-
-<div id="garageBox" class="card hidden"><h2>🚗 GARAGE - FURIOUS DRIVE</h2><div id="garageList"></div><h3>🛣️ ROADS - Unlock With Coins</h3><div id="roadList"></div><h3>🪙 BUY COINS</h3><button class="btn" style="background:#ff9800" onclick="buy(500,100)">100 Coins - ₦500</button> <button class="btn" style="background:#ff9800" onclick="buy(2000,550)">550 Coins - ₦2,000</button> <button class="btn" style="background:#ff9800" onclick="buy(3500,1200)">1200 Coins - ₦3,500</button><h3 style="margin-top:10px">🎟️ REDEEM CODE</h3><input id="codeIn" placeholder="FURIOUS-100-XXXX"><button class="btn" style="background:#4caf50;color:#fff;width:100%" onclick="redeem()">REDEEM</button><p id="redeemMsg"></p><h3>💰 WITHDRAW</h3><p>100,000 Cash Coins = ₦35,000 - Fee ₦3,500 = <b>₦31,500</b></p><button class="btn" style="background:#00c853;color:#fff;width:100%" onclick="withdraw()">WITHDRAW NOW</button><br><br><button class="btn" style="background:#fff;width:100%" onclick="closeGarage()">BACK TO GAME ▶️</button></div>
-
+<div id="loginBox" class="card"><h1>🏁 FURIOUS DRIVE</h1><p>Real Lagos Traffic Racing - Turn Phone Sideways</p><input id="uname" placeholder="Enter Username e.g Da4tune8"><button class="btn" style="background:#ff9800;width:100%" onclick="startGame()">START PLAYING ▶️</button><p style="font-size:12px;margin-top:8px">Free Car: Lexus IS 350 • Unlock Roads With Game Coins 🪙</p></div>
+<div id="garageBox" class="card hidden"><h2>🚗 GARAGE - FURIOUS DRIVE</h2><div id="garageList"></div><h3>🛣️ ROADS - Unlock With Game Coins 🪙</h3><div id="roadList"></div><h3>🪙 BUY COINS</h3><button class="btn" style="background:#ff9800" onclick="buy(500,100)">100 Coins - ₦500</button> <button class="btn" style="background:#ff9800" onclick="buy(2000,550)">550 Coins - ₦2,000</button> <button class="btn" style="background:#ff9800" onclick="buy(3500,1200)">1200 Coins - ₦3,500</button><h3 style="margin-top:10px">🎟️ REDEEM CODE</h3><input id="codeIn" placeholder="FURIOUS-100-XXXX"><button class="btn" style="background:#4caf50;color:#fff;width:100%" onclick="redeem()">REDEEM</button><p id="redeemMsg"></p><h3>💰 WITHDRAW - Cash Coins Only</h3><p>100,000 Cash Coins = ₦35,000 - Fee ₦3,500 = <b>₦31,500</b></p><button class="btn" style="background:#00c853;color:#fff;width:100%" onclick="withdraw()">WITHDRAW NOW</button><br><br><button class="btn" style="background:#fff;width:100%" onclick="closeGarage()">BACK TO GAME ▶️</button></div>
 <div id="overBox" class="card hidden"><h2>💥 CRASH!</h2><p id="overText"></p><button class="btn" style="background:#ff9800;width:100%" onclick="restart()">PLAY AGAIN 🔄</button><button class="btn" style="background:#fff;width:100%;margin-top:8px" onclick="openGarage()">GARAGE 🚗</button></div>
 </div>
 </div>
-
 <script>
 let user=localStorage.getItem('fd_user')||'', coins=parseInt(localStorage.getItem('fd_coins')||'0'), cash=parseInt(localStorage.getItem('fd_cash')||'0'), score=0, speed=5, playing=false, lane=1, soundOn=true, currentRoad=localStorage.getItem('fd_road')||'ikeja', unlocked=JSON.parse(localStorage.getItem('fd_roads')||'["ikeja"]'), owned=JSON.parse(localStorage.getItem('fd_cars')||'["Lexus IS 350"]'), selectedCar=localStorage.getItem('fd_car')||'Lexus IS 350';
 let cars=[{n:'Lexus IS 350',p:0,c:'#ffffff'},{n:'Benz C300',p:800,c:'#111111'},{n:'Camaro SS',p:1500,c:'#ff5722'},{n:'Lamborghini Huracan',p:5000,c:'#ffeb3b'},{n:'McLaren 720S',p:10000,c:'#00e5ff'}];
